@@ -1,0 +1,16 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"neoforge/src/main/java/com/nova/samplemod/neoforge/SampleModNeoForge.java\").unwrap()"
+---
+package com.nova.samplemod.neoforge;
+
+import com.nova.samplemod.SampleMod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.Mod;
+
+@Mod(value = SampleMod.MOD_ID, dist = Dist.CLIENT)
+public final class SampleModNeoForge {
+    public SampleModNeoForge() {
+        SampleMod.init();
+    }
+}

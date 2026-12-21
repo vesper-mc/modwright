@@ -1,0 +1,65 @@
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+import java.io.StringReader
+import java.util.Properties
+
+plugins {
+    id("java")
+    id("org.spongepowered.gradle.vanilla")
+}
+
+val node = sc.current.project
+
+// NOTE: Stonecutter branch nodes live in common/versions/<mc>/, so they do not inherit
+// root versions/<mc>/gradle.properties automatically. Read it in a configuration-cache-safe way.
+val versionPropsFile = rootProject.layout.projectDirectory.file("versions/$node/gradle.properties")
+val versionPropsText = providers.fileContents(versionPropsFile).asText.get()
+val versionProps = Properties().apply { load(StringReader(versionPropsText)) }
+
+val mcJava = (providers.gradleProperty("mc.java").orNull
+    ?: versionProps.getProperty("mc.java")
+    ?: error("Missing mc.java in versions/$node/gradle.properties")).toInt()
+val mixinCompat = providers.gradleProperty("mc.mixin_compat").orNull
+    ?: versionProps.getProperty("mc.mixin_compat")
+    ?: error("Missing mc.mixin_compat in versions/$node/gradle.properties")
+
+val modId = providers.gradleProperty("mod.id").get()
+val modPackage = providers.gradleProperty("mod.package").get()
+val mixinVersion = providers.gradleProperty("version.mixin").get()
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(mcJava)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release = mcJava
+}
+
+minecraft {
+    version(sc.current.version)
+}
+
+dependencies {
+    compileOnly("org.spongepowered:mixin:$mixinVersion")
+    compileOnly("org.ow2.asm:asm-tree:9.8")
+}
+
+tasks.processResources {
+    val props = mapOf(
+        "mod_package" to modPackage,
+        "mixin_compat" to mixinCompat,
+    )
+    inputs.properties(props)
+    filesMatching("$modId.mixins.json") {
+        expand(props)
+    }
+}
+
+// User extension point: add custom dependencies or build logic in common/mod.gradle.kts.
+val userScript = rootProject.file("common/mod.gradle.kts")
+if (userScript.exists()) {
+    apply(from = userScript)
+}

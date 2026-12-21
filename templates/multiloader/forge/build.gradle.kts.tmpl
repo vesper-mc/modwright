@@ -1,0 +1,91 @@
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+import java.io.StringReader
+import java.util.Properties
+
+plugins {
+    id("java")
+    id("org.spongepowered.gradle.vanilla")
+}
+
+val mc = sc.current.version
+val node = sc.current.project
+
+val versionPropsFile = rootProject.layout.projectDirectory.file("versions/$node/gradle.properties")
+val versionPropsText = providers.fileContents(versionPropsFile).asText.get()
+val versionProps = Properties().apply { load(StringReader(versionPropsText)) }
+
+val mcNext = versionProps.getProperty("mc.next")
+    ?: error("Missing mc.next in versions/$node/gradle.properties")
+val mcJava = (versionProps.getProperty("mc.java")
+    ?: error("Missing mc.java in versions/$node/gradle.properties")).toInt()
+
+val modId = providers.gradleProperty("mod.id").get()
+val modName = providers.gradleProperty("mod.name").get()
+val modGroup = providers.gradleProperty("mod.group").get()
+val modPackage = providers.gradleProperty("mod.package").get()
+val modVersion = providers.gradleProperty("mod.version").get()
+val modAuthor = providers.gradleProperty("mod.author").get()
+val modLicense = providers.gradleProperty("mod.license").get()
+val modDescription = providers.gradleProperty("mod.description").get()
+
+version = "$modVersion+$mc-forge"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(mcJava)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release = mcJava
+}
+
+minecraft {
+    version(mc)
+    if (sc.current.isActive) {
+        runs { client() }
+    }
+}
+
+evaluationDependsOn(":common:$node")
+
+dependencies {
+    implementation(project(":common:$node"))
+}
+
+tasks.processResources {
+    val props = mapOf(
+        "mod_id" to modId,
+        "mod_name" to modName,
+        "mod_group" to modGroup,
+        "mod_package" to modPackage,
+        "mod_author" to modAuthor,
+        "mod_license" to modLicense,
+        "mod_description" to modDescription,
+        "version" to "$modVersion+$mc",
+        "mc_version" to mc,
+        "mc_next" to mcNext,
+        "mc_java" to mcJava.toString(),
+    )
+    inputs.properties(props)
+    filesMatching("META-INF/mods.toml") {
+        expand(props)
+    }
+}
+
+tasks.named<Jar>("jar") {
+    archiveBaseName = modId
+    from(project(":common:$node").the<SourceSetContainer>()["main"].output)
+    manifest {
+        attributes(
+            "MixinConfigs" to "$modId.mixins.json"
+        )
+    }
+}
+
+val userScript = rootProject.file("forge/mod.gradle.kts")
+if (userScript.exists()) {
+    apply(from = userScript)
+}

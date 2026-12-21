@@ -1,0 +1,15 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"fabric/src/main/java/com/nova/samplemod/fabric/SampleModFabric.java\").unwrap()"
+---
+package com.nova.samplemod.fabric;
+
+import com.nova.samplemod.SampleMod;
+import net.fabricmc.api.ClientModInitializer;
+
+public final class SampleModFabric implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        SampleMod.init();
+    }
+}

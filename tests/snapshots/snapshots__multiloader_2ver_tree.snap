@@ -1,0 +1,27 @@
+---
+source: tests/snapshots.rs
+expression: "plan.paths().join(\"\\n\")"
+---
+.gitignore
+LICENSE
+README.md
+build.gradle.kts
+common/build.gradle.kts
+common/src/main/java/com/nova/samplemod/SampleMod.java
+common/src/main/java/com/nova/samplemod/mixin/SampleModMixinPlugin.java
+common/src/main/resources/samplemod.mixins.json
+fabric/build.gradle.kts
+fabric/src/main/java/com/nova/samplemod/fabric/SampleModFabric.java
+fabric/src/main/resources/fabric.mod.json
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+gradle.properties
+gradlew
+gradlew.bat
+neoforge/build.gradle.kts
+neoforge/src/main/java/com/nova/samplemod/neoforge/SampleModNeoForge.java
+neoforge/src/main/resources/META-INF/neoforge.mods.toml
+settings.gradle.kts
+stonecutter.gradle.kts
+versions/26.3/gradle.properties
+versions/26.4/gradle.properties

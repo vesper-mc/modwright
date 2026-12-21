@@ -1,0 +1,33 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"gradle.properties\").unwrap()"
+---
+org.gradle.jvmargs=-Xmx2G -XX:G1PeriodicGCInterval=30000 -XX:+UseStringDeduplication
+org.gradle.daemon.idletimeout=600000
+org.gradle.configuration-cache=true
+
+# identity
+mod.id=samplemod
+mod.name=Sample Mod
+mod.group=com.nova.samplemod
+mod.package=com.nova.samplemod
+mod.version=0.1.0
+mod.author=nova
+mod.license=MIT
+mod.description=A sample mod.
+mod.side=client
+
+# project shape
+modwright.template=1
+modwright.kind=universal
+mod.loaders=fabric
+
+# minecraft
+mc.versions=26.4
+mc.active=26.4
+mc.vcs=26.4
+
+# tool versions (rarely edited)
+version.stonecutter=0.9.6
+version.vanillagradle=0.3.2
+version.mixin=0.8.7

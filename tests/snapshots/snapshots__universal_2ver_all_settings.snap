@@ -1,0 +1,46 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"settings.gradle.kts\").unwrap()"
+---
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven("https://repo.spongepowered.org/repository/maven-public/") {
+            name = "Sponge"
+        }
+        maven("https://maven.kikugie.dev/snapshots") {
+            name = "KikuGie Snapshots"
+        }
+    }
+}
+
+plugins {
+    id("dev.kikugie.stonecutter") version providers.gradleProperty("version.stonecutter").get()
+    id("org.spongepowered.gradle.vanilla") version providers.gradleProperty("version.vanillagradle").get() apply false
+}
+
+val mcVersions = providers.gradleProperty("mc.versions").get()
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+val mcVcs = providers.gradleProperty("mc.vcs").get().trim()
+val extraBranches = listOf("common")
+
+extraBranches.forEach { include(it) }
+
+stonecutter {
+    kotlinController = true
+    centralScript = "build.gradle.kts"
+
+    create(rootProject) {
+        versions(*mcVersions.toTypedArray())
+        vcsVersion = mcVcs
+
+        extraBranches.forEach { branch(it) }
+    }
+}
+
+rootProject.name = providers.gradleProperty("mod.name").get()

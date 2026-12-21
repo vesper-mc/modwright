@@ -1,0 +1,94 @@
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+plugins {
+    id("java")
+    id("org.spongepowered.gradle.vanilla")
+}
+
+val mc = sc.current.version
+val node = sc.current.project
+
+// NOTE: Per-version properties live in versions/<mc>/gradle.properties.
+// Gradle's providers.gradleProperty() only reads root properties, so use project.findProperty().
+val mcNext = project.findProperty("mc.next")?.toString()
+    ?: error("Missing mc.next in versions/$node/gradle.properties")
+val mcJava = (project.findProperty("mc.java")?.toString()
+    ?: error("Missing mc.java in versions/$node/gradle.properties")).toInt()
+val fabricLoaderMin = project.findProperty("loader.fabric.min")?.toString()
+    ?: error("Missing loader.fabric.min in versions/$node/gradle.properties")
+val quiltLoaderMin = project.findProperty("loader.quilt.min")?.toString()
+    ?: error("Missing loader.quilt.min in versions/$node/gradle.properties")
+
+val modId = providers.gradleProperty("mod.id").get()
+val modName = providers.gradleProperty("mod.name").get()
+val modGroup = providers.gradleProperty("mod.group").get()
+val modPackage = providers.gradleProperty("mod.package").get()
+val modVersion = providers.gradleProperty("mod.version").get()
+val modAuthor = providers.gradleProperty("mod.author").get()
+val modLicense = providers.gradleProperty("mod.license").get()
+val modDescription = providers.gradleProperty("mod.description").get()
+
+version = "$modVersion+$mc"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(mcJava)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release = mcJava
+}
+
+minecraft {
+    version(mc)
+    if (sc.current.isActive) {
+        runs { client() }
+    }
+}
+
+evaluationDependsOn(":common:$node")
+
+dependencies {
+    implementation(project(":common:$node"))
+}
+
+tasks.processResources {
+    val props = mapOf(
+        "mod_id" to modId,
+        "mod_name" to modName,
+        "mod_group" to modGroup,
+        "mod_package" to modPackage,
+        "mod_author" to modAuthor,
+        "mod_license" to modLicense,
+        "mod_description" to modDescription,
+        "version" to "$modVersion+$mc",
+        "mc_version" to mc,
+        "mc_next" to mcNext,
+        "mc_java" to mcJava.toString(),
+        "fabric_loader_min" to fabricLoaderMin,
+        "quilt_loader_min" to quiltLoaderMin,
+    )
+    inputs.properties(props)
+    filesMatching(
+        listOf(
+            "fabric.mod.json",
+            "quilt.mod.json",
+            "META-INF/neoforge.mods.toml",
+            "META-INF/mods.toml",
+        )
+    ) {
+        expand(props)
+    }
+}
+
+tasks.named<Jar>("jar") {
+    archiveBaseName = modId
+    from(project(":common:$node").the<SourceSetContainer>()["main"].output)
+    manifest {
+        attributes(
+            "MixinConfigs" to "$modId.mixins.json"
+        )
+    }
+}

@@ -1,0 +1,59 @@
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+plugins {
+    id("dev.kikugie.stonecutter")
+}
+
+stonecutter active "{{ mc_active }}"
+
+allprojects {
+    val modGroup = providers.gradleProperty("mod.group").get()
+    group = parent?.takeIf { it != rootProject }?.let { "$modGroup.${it.name}" } ?: modGroup
+    version = providers.gradleProperty("mod.version").get()
+
+    repositories {
+        mavenCentral()
+        maven("https://libraries.minecraft.net/")
+        maven("https://maven.fabricmc.net/") { name = "Fabric" }
+        maven("https://maven.neoforged.net/releases") { name = "NeoForged" }
+        maven("https://maven.quiltmc.org/repository/release/") { name = "Quilt" }
+        maven("https://maven.minecraftforge.net/") { name = "Forge" }
+        maven("https://repo.spongepowered.org/repository/maven-public/") { name = "Sponge" }
+    }
+
+    tasks.matching { it.name == "decompile" }.configureEach {
+        notCompatibleWithConfigurationCache(
+            "VanillaGradle's DecompileJarTask uses Task.project at execution time"
+        )
+    }
+}
+
+val loaders = providers.gradleProperty("mod.loaders").get()
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+
+fun activeProject(): String =
+    stonecutter.current?.project ?: error("No active Stonecutter node resolved in the controller")
+
+tasks.register("jarActive") {
+    group = "project"
+    description = "Assembles per-loader jars of the active version."
+    dependsOn(provider { loaders.map { ":$it:${activeProject()}:jar" } })
+}
+
+tasks.register("jarAll") {
+    group = "project"
+    description = "Assembles per-loader jars of every version."
+    dependsOn(stonecutter.versions.flatMap { version ->
+        loaders.map { ":$it:${version.project}:jar" }
+    })
+}
+
+tasks.register("buildAll") {
+    group = "verification"
+    description = "Builds every module, loader, and version."
+    dependsOn(stonecutter.versions.flatMap { version ->
+        listOf(":common:${version.project}:build") + loaders.map { ":$it:${version.project}:build" }
+    })
+}

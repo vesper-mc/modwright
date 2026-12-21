@@ -1,0 +1,29 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"src/main/resources/META-INF/neoforge.mods.toml\").unwrap()"
+---
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${version}"
+displayName = "${mod_name}"
+authors = "${mod_author}"
+description = '''${mod_description}'''
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${mc_version},)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc_version},${mc_next})"
+ordering = "NONE"
+side = "SERVER"

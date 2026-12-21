@@ -1,0 +1,56 @@
+[loaders.fabric]
+display_name = "Fabric"
+
+[loaders.fabric.support."26.3"]
+status = "supported"
+
+[loaders.fabric.support."26.4"]
+status = "supported"
+
+[loaders.fabric.support."26.4.1"]
+status = "supported"
+
+[loaders.neoforge]
+display_name = "NeoForge"
+
+[loaders.neoforge.support."26.3"]
+status = "supported"
+note = "Mixin-only jar with [[mixins]] and no @Mod class; verify with a live NeoForge boot test."
+
+[loaders.neoforge.support."26.4"]
+status = "supported"
+note = "Mixin-only jar with [[mixins]] and no @Mod class; verify with a live NeoForge boot test."
+
+[loaders.neoforge.support."26.4.1"]
+status = "supported"
+note = "Mixin-only jar with [[mixins]] and no @Mod class; verify with a live NeoForge boot test."
+
+[loaders.quilt]
+display_name = "Quilt"
+
+[loaders.quilt.support."26.3"]
+status = "supported"
+note = "Quilt Loader 0.30.x supports 26.3 (QSL retired on 26.1+)."
+
+[loaders.quilt.support."26.4"]
+status = "experimental"
+note = "Quilt 26.4 loader support uses pre-release/snapshot builds; live boot testing recommended."
+
+[loaders.quilt.support."26.4.1"]
+status = "experimental"
+note = "Quilt 26.4.1 loader support is unverified; live boot testing recommended."
+
+[loaders.forge]
+display_name = "Forge"
+
+[loaders.forge.support."26.3"]
+status = "experimental"
+note = "Forge 26.3 universal mixin-only loading via lowcodefml is unverified."
+
+[loaders.forge.support."26.4"]
+status = "experimental"
+note = "Forge 26.4 universal mixin-only loading via lowcodefml is unverified."
+
+[loaders.forge.support."26.4.1"]
+status = "experimental"
+note = "Forge 26.4.1 universal mixin-only loading via lowcodefml is unverified."

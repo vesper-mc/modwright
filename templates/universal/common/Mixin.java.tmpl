@@ -1,0 +1,14 @@
+package {{ mod_package }}.mixin;
+
+import {{ target_fqcn }};
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({{ target_simple }}.class)
+public abstract class {{ mixin_name }} {
+    // @Inject(method = "...", at = @At("HEAD"))
+    // private void {{ mod_id }}$example(final CallbackInfo ci) {
+    // }
+}

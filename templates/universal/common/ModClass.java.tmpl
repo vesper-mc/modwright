@@ -1,0 +1,18 @@
+package {{ mod_package }};
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+public final class {{ mod_class }} {
+    public static final String MOD_ID = "{{ mod_id }}";
+    private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
+
+    private {{ mod_class }}() {
+    }
+
+    public static void init() {
+        if (!INITIALIZED.compareAndSet(false, true)) {
+            return;
+        }
+        System.out.println("[" + MOD_ID + "] initialized");
+    }
+}

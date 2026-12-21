@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "${mod_package}.mixin",
+  "plugin": "${mod_package}.mixin.{{ mod_class }}MixinPlugin",
+  "compatibilityLevel": "${mixin_compat}",
+{% if mod_side == "server" %}  "server": [
+    "InitMixin"
+  ],
+{% else %}  "client": [
+    "InitMixin"
+  ],
+{% endif %}  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,29 @@
+org.gradle.jvmargs=-Xmx2G -XX:G1PeriodicGCInterval=30000 -XX:+UseStringDeduplication
+org.gradle.daemon.idletimeout=600000
+org.gradle.configuration-cache=true
+
+# identity
+mod.id={{ mod_id }}
+mod.name={{ mod_name }}
+mod.group={{ mod_group }}
+mod.package={{ mod_package }}
+mod.version={{ mod_version }}
+mod.author={{ mod_author }}
+mod.license={{ mod_license }}
+mod.description={{ mod_description }}
+mod.side={{ mod_side }}
+
+# project shape
+modwright.template={{ template_schema }}
+modwright.kind={{ kind }}
+mod.loaders={{ loaders_csv }}
+
+# minecraft
+mc.versions={{ mc_versions_csv }}
+mc.active={{ mc_active }}
+mc.vcs={{ mc_vcs }}
+
+# tool versions (rarely edited)
+version.stonecutter={{ version_stonecutter }}
+version.vanillagradle={{ version_vanillagradle }}
+version.mixin={{ version_mixin }}

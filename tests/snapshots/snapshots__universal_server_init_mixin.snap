@@ -1,0 +1,20 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"common/src/main/java/com/nova/samplemod/mixin/InitMixin.java\").unwrap()"
+---
+package com.nova.samplemod.mixin;
+
+import com.nova.samplemod.SampleMod;
+import net.minecraft.server.dedicated.DedicatedServer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(DedicatedServer.class)
+public abstract class InitMixin {
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void samplemod$init(final CallbackInfo ci) {
+        SampleMod.init();
+    }
+}

@@ -1,0 +1,17 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"common/src/main/resources/samplemod.mixins.json\").unwrap()"
+---
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "${mod_package}.mixin",
+  "plugin": "${mod_package}.mixin.SampleModMixinPlugin",
+  "compatibilityLevel": "${mixin_compat}",
+  "client": [
+    "InitMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

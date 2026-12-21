@@ -1,0 +1,25 @@
+# {{ mod_name }}
+
+{{ mod_description }}
+
+## Requirements
+
+- Java {{ java_min }}+
+
+## Building
+
+```bash
+./gradlew buildAll
+```
+
+Output jars are placed in `versions/<mc>/build/libs/{{ mod_id }}-{{ mod_version }}+<mc>.jar`.
+
+## Supported versions & loaders
+
+- Minecraft: {{ mc_versions_csv }}
+- Loaders: {{ loaders_csv }}
+
+## Customization
+
+Add extra dependencies or custom Gradle logic in `common/mod.gradle.kts`.
+Per-version properties live in `versions/<mc>/gradle.properties`.

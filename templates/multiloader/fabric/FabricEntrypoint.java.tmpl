@@ -1,0 +1,28 @@
+package {{ mod_package }}.fabric;
+
+import {{ mod_package }}.{{ mod_class }};
+{% if mod_side == "client" %}import net.fabricmc.api.ClientModInitializer;
+
+public final class {{ mod_class }}Fabric implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        {{ mod_class }}.init();
+    }
+}
+{% elif mod_side == "server" %}import net.fabricmc.api.DedicatedServerModInitializer;
+
+public final class {{ mod_class }}Fabric implements DedicatedServerModInitializer {
+    @Override
+    public void onInitializeServer() {
+        {{ mod_class }}.init();
+    }
+}
+{% else %}import net.fabricmc.api.ModInitializer;
+
+public final class {{ mod_class }}Fabric implements ModInitializer {
+    @Override
+    public void onInitialize() {
+        {{ mod_class }}.init();
+    }
+}
+{% endif %}

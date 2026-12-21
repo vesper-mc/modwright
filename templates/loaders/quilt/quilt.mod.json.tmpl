@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "${mod_group}",
+    "id": "${mod_id}",
+    "version": "${version}",
+    "metadata": {
+      "name": "${mod_name}",
+      "description": "${mod_description}",
+      "contributors": {
+        "${mod_author}": "Owner"
+      },
+      "license": "${mod_license}"
+    },
+    "depends": [
+      {
+        "id": "quilt_loader",
+        "versions": ">=${quilt_loader_min}"
+      },
+      {
+        "id": "minecraft",
+        "versions": ">=${mc_version} <${mc_next}"
+      }
+    ]
+  },
+  "minecraft": {
+    "environment": "{{ quilt_env }}"
+  },
+  "mixin": "${mod_id}.mixins.json"
+}

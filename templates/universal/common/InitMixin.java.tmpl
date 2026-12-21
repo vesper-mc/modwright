@@ -1,0 +1,18 @@
+package {{ mod_package }}.mixin;
+
+import {{ mod_package }}.{{ mod_class }};
+{% if mod_side == "server" %}import net.minecraft.server.dedicated.DedicatedServer;
+{% else %}import net.minecraft.client.Minecraft;
+{% endif %}import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+{% if mod_side == "server" %}@Mixin(DedicatedServer.class)
+{% else %}@Mixin(Minecraft.class)
+{% endif %}public abstract class InitMixin {
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void {{ mod_id }}$init(final CallbackInfo ci) {
+        {{ mod_class }}.init();
+    }
+}

@@ -1,0 +1,18 @@
+# {{ mod_name }}
+
+{{ mod_description }}
+
+## Layout
+
+- `common/` — shared, loader-agnostic code and mixins.
+- `<loader>/` — per-loader entrypoints, metadata, and build scripts.
+- `versions/<mc>/gradle.properties` — per-Minecraft-version properties.
+
+## Building
+
+```sh
+./gradlew jarActive
+./gradlew buildAll
+```
+
+Add custom common dependencies in `common/mod.gradle.kts` and loader-specific dependencies in `<loader>/mod.gradle.kts`.

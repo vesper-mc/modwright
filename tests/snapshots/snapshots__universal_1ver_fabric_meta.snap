@@ -1,0 +1,27 @@
+---
+source: tests/snapshots.rs
+expression: "plan.text_content(\"src/main/resources/fabric.mod.json\").unwrap()"
+---
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "license": "${mod_license}",
+  "environment": "client",
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_min}",
+    "minecraft": [
+      ">=${mc_version}",
+      "<${mc_next}"
+    ],
+    "java": ">=${mc_java}"
+  }
+}

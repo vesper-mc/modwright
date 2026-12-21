@@ -1,0 +1,6 @@
+/target
+*.snap.new
+.DS_Store
+*.swp
+.env
+.env.*

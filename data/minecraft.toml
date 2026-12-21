@@ -1,0 +1,25 @@
+default_versions = ["26.3", "26.4"]
+
+[versions."26.3"]
+java = 25
+mixin_compat = "JAVA_25"
+fabric_loader_min = "0.19.5"
+quilt_loader_min = "0.26.0"
+neoforge = "26.3.0.119"
+next = "26.4"
+
+[versions."26.4"]
+java = 25
+mixin_compat = "JAVA_25"
+fabric_loader_min = "0.19.5"
+quilt_loader_min = "0.26.0"
+neoforge = "26.4.0.0-beta"
+next = "26.5"
+
+[versions."26.4.1"]
+java = 25
+mixin_compat = "JAVA_25"
+fabric_loader_min = "0.19.5"
+quilt_loader_min = "0.26.0"
+neoforge = "26.4.1.4-beta"
+next = "26.5"

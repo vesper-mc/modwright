@@ -1,0 +1,25 @@
+modLoader = "lowcodefml"
+loaderVersion = "[1,)"
+license = "${mod_license}"
+{% if mod_side == "client" %}clientSideOnly = true
+{% endif %}
+[[mods]]
+modId = "${mod_id}"
+version = "${version}"
+displayName = "${mod_name}"
+authors = "${mod_author}"
+description = '''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+modId = "forge"
+mandatory = true
+versionRange = "[1,)"
+ordering = "NONE"
+side = "{{ forge_side }}"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[${mc_version},${mc_next})"
+ordering = "NONE"
+side = "{{ forge_side }}"

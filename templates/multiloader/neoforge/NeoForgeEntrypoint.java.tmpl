@@ -1,0 +1,30 @@
+package {{ mod_package }}.neoforge;
+
+import {{ mod_package }}.{{ mod_class }};
+{% if mod_side == "client" %}import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.Mod;
+
+@Mod(value = {{ mod_class }}.MOD_ID, dist = Dist.CLIENT)
+public final class {{ mod_class }}NeoForge {
+    public {{ mod_class }}NeoForge() {
+        {{ mod_class }}.init();
+    }
+}
+{% elif mod_side == "server" %}import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.Mod;
+
+@Mod(value = {{ mod_class }}.MOD_ID, dist = Dist.DEDICATED_SERVER)
+public final class {{ mod_class }}NeoForge {
+    public {{ mod_class }}NeoForge() {
+        {{ mod_class }}.init();
+    }
+}
+{% else %}import net.neoforged.fml.common.Mod;
+
+@Mod({{ mod_class }}.MOD_ID)
+public final class {{ mod_class }}NeoForge {
+    public {{ mod_class }}NeoForge() {
+        {{ mod_class }}.init();
+    }
+}
+{% endif %}

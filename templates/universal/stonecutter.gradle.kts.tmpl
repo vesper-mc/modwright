@@ -1,0 +1,49 @@
+// Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
+
+plugins {
+    id("dev.kikugie.stonecutter")
+}
+
+stonecutter active "{{ mc_active }}"
+
+allprojects {
+    val modGroup = providers.gradleProperty("mod.group").get()
+    group = parent?.takeIf { it != rootProject }?.let { "$modGroup.${it.name}" } ?: modGroup
+    version = providers.gradleProperty("mod.version").get()
+
+    repositories {
+        mavenCentral()
+        maven("https://libraries.minecraft.net/")
+        maven("https://maven.minecraftforge.net/") { name = "Forge" }
+        maven("https://repo.spongepowered.org/repository/maven-public/") { name = "Sponge" }
+    }
+
+    tasks.matching { it.name == "decompile" }.configureEach {
+        notCompatibleWithConfigurationCache(
+            "VanillaGradle's DecompileJarTask uses Task.project at execution time"
+        )
+    }
+}
+
+fun activeProject(): String =
+    stonecutter.current?.project ?: error("No active Stonecutter node resolved in the controller")
+
+tasks.register("jarActive") {
+    group = "project"
+    description = "Assembles the universal jar of the active version."
+    dependsOn(provider { ":${activeProject()}:jar" })
+}
+
+tasks.register("jarAll") {
+    group = "project"
+    description = "Assembles the universal jar of every version."
+    dependsOn(stonecutter.versions.map { ":${it.project}:jar" })
+}
+
+tasks.register("buildAll") {
+    group = "verification"
+    description = "Builds every module and version."
+    dependsOn(stonecutter.versions.flatMap {
+        listOf(":common:${it.project}:build", ":${it.project}:build")
+    })
+}
