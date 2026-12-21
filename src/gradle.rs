@@ -1,6 +1,9 @@
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::thread;
+use std::time::Duration;
 
 use crate::error::{AppError, AppResult};
 use crate::project::{Loader, ModConfig, Project, ProjectKind, join_loaders};
@@ -186,13 +189,22 @@ pub fn collect_jars(
 
 pub fn run_gradle(root: &Path, args: &[&str]) -> AppResult<()> {
     let gradlew = locate_gradlew(root)?;
-    let status = Command::new(&gradlew)
-        .current_dir(root)
-        .args(args)
-        .status()
-        .map_err(|err| {
-            AppError::env(format!("Failed to execute '{}': {err}", gradlew.display()))
-        })?;
+    let mut attempts = 0u32;
+    let status = loop {
+        match Command::new(&gradlew).current_dir(root).args(args).status() {
+            Ok(status) => break status,
+            Err(err) if err.kind() == io::ErrorKind::ExecutableFileBusy && attempts < 10 => {
+                attempts += 1;
+                thread::sleep(Duration::from_millis(10 * u64::from(attempts)));
+            }
+            Err(err) => {
+                return Err(AppError::env(format!(
+                    "Failed to execute '{}': {err}",
+                    gradlew.display()
+                )));
+            }
+        }
+    };
     if !status.success() {
         let code = status
             .code()
