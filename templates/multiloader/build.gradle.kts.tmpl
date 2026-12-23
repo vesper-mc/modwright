@@ -1,7 +1,7 @@
 // Managed by modwright. Local edits are overwritten by 'modwright upgrade'.
 
 plugins {
-    id("base")
+    id("java")
 }
 
 val node = sc.current.project
@@ -10,12 +10,11 @@ val loaders = providers.gradleProperty("mod.loaders").get()
     .map { it.trim() }
     .filter { it.isNotEmpty() }
 
-tasks.register("jar") {
+// Stonecutter applies the java plugin to every version node, so 'jar' already exists here.
+// These nodes have no sources of their own: skip the empty archive and only aggregate loader jars.
+tasks.named<Jar>("jar") {
     group = "build"
     description = "Assembles all loader jars for $node."
+    enabled = false
     dependsOn(loaders.map { ":$it:$node:jar" })
-}
-
-tasks.named("assemble") {
-    dependsOn("jar")
 }

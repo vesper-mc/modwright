@@ -13,7 +13,7 @@ pub const TEMPLATE_SCHEMA_VERSION: u32 = 1;
 pub const DEFAULT_STONECUTTER_VERSION: &str = "0.9.6";
 pub const DEFAULT_VANILLAGRADLE_VERSION: &str = "0.3.2";
 pub const DEFAULT_MIXIN_VERSION: &str = "0.8.7";
-pub const DEFAULT_FABRIC_LOOM_VERSION: &str = "1.15.5";
+pub const DEFAULT_FABRIC_LOOM_VERSION: &str = "1.19.7";
 pub const DEFAULT_MODDEV_VERSION: &str = "2.0.151";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum, Serialize, Deserialize)]

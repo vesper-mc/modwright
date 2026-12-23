@@ -97,6 +97,9 @@ fn renders_multiloader_project() {
 
     let root_build = plan.text_content("build.gradle.kts").unwrap();
     assert!(root_build.contains(r#"loaders.map { ":$it:$node:jar" }"#));
+    // Stonecutter already applies the java plugin here, so registering 'jar' again fails the build.
+    assert!(root_build.contains(r#"tasks.named<Jar>("jar")"#));
+    assert!(!root_build.contains(r#"tasks.register("jar")"#));
 
     let common_mixins = plan
         .text_content("common/src/main/resources/samplemod.mixins.json")
